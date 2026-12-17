@@ -238,9 +238,13 @@
     </script>
   </head>
   <body>
-    <a-scene webxr="optionalFeatures: hand-tracking;" physics="gravity: -9.8; restitution: 0.35;">
+    <!-- Slightly increased restitution from 0.35 to 0.55 for realistic bouncing -->
+    <a-scene webxr="optionalFeatures: hand-tracking;" physics="gravity: -9.8; restitution: 0.55;">
       <a-sky color="#ffffff"></a-sky>
       <a-plane position="0 0 -2" rotation="-90 0 0" width="8" height="8" color="#415a77" static-body></a-plane>
+
+      <!-- Back Wall behind the trashcan to stop missed objects from rolling off -->
+      <a-box position="0 1.25 -4.2" width="8" height="2.5" depth="0.2" color="#1b263b" static-body></a-box>
       
       <!-- Desk -->
       <a-box position="0 0.72 -0.45" width="1.2" height="0.05" depth="0.5" color="#778da9" static-body></a-box>
@@ -259,18 +263,18 @@
       <a-entity id="leftHand" hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #f1faee;"></a-entity>
       <a-entity id="rightHand" hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #f1faee;"></a-entity>
 
-      <!-- Three Throwable Props -->
+      <!-- Three Throwable Props (tuned for bouncing into the farther bin) -->
       <a-dodecahedron position="-0.25 0.85 -0.42" radius="0.055" color="#f8f9fa"
-                      throwable="power: 1.4; upwardAssist: 0.3; spinFactor: 4.0;" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
+                      throwable="power: 1.5; upwardAssist: 0.6; spinFactor: 5.0;" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
 
       <a-sphere position="0 0.85 -0.42" radius="0.07"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL0AAACUCAMAAADxqtj8AAAAZlBMVEX///8aGhoAAAAYGBgZGRkQEBCNjY3l5eXBwcG8vLwWFhYJCQnh4eFPT09aWlqgoKD29vY/Pz/T09Nvb2+ysrJhYWGqqqp1dXXt7e2Tk5M1NTUhISHb29tVVVUuLi5nZ2dISEiEhIT3LcwcAAAFX0lEQVR4nO2cbXuqMAyGEVARnejmy5xO9P//ybMXbZ6kRqsygWNy7Yvea/MYQNOmbbROO0eLexHYeOhA9wXBKnYgjxEMCCTxCEA/TsjJAJvEOYEVgpeuA8Mxgh456ayjW9S7Jq1Ub7GX6lOLfZB6i71Ub7EPU2+x/7/U33DnpOtoGJMx9Z8Adlw9GFcP1mfqwbh6MKZ+B+CTq0fvPbAiA1sBWCEoAOwRLLCvAYABggU22d/lnUU7yrTgvQcFT710Z4KnXbp3zXsWaZbFeZokX39JmotL//vu95+8cb/BD5GPTfpDkjSVN+7Bx7cTrj5xRHjPj97zs+rd05WI9ik9XeqXhvbQq4+dVA9fICJ2JKvN6tNWq7fY16feYl+f+sDYy2/cP1GfVBz7PDmY92tFQKh3RKp3QKqHvrh66Ev8WlGLc+r/JlNgKWqlmcKcbLzqj5z1l2MiSwQFgE8Es08Ar0T6rwhm2ATAuGDeATDvK/A+j/KhMxk8AiK/JyCCB33xSw9AXDoCPL8HIJI86qsbrTv0qFw9MpSPXYeeruaOrRywkaHFvvbY23xOmHqLvVR/Y+zpRQtj3+k6E+pjB4ZCPTTh6gFw9e59meRBC65+SED81lKTNJqSfawm784mJZASweqDwBbA+wDBBsBmC04GACYIrvc+xY/Fc0w1ywvLMXEqb8eDV2GOydXDIISnWfB0cPVwR989OgEn6tjoCUaGpt7Um3pTb+ovqM/Tg3nqCcjaycE89a6Jp/4I/NqJ60vWTpz3x89G3Vm3YiVHrr4AW8zAEBRBYKH1pYJZENCdtLxeu3a3p1f0c/enNzo53p7e6ITuTzE6oTtaPvTOuxiduBZeydFZc8a1Np8Tpt5iX596i3196hsUe3pRYewfVn3IncnZKAfkbBQ04eoBiDSLgJiNIiBmowiI31rqqxOWZrFpHzVTUJO8GzKFKYCwkmOU0c3SEZceAHev3XhzuvRd9dKHzucAOJchuwvZ1S59V7/02o0XC/XQF1cPfXHvIKvaSn+Vc2m2ysLUm3pTb+prX9nVoY5rqJ0Eft/flahUORuleufqX8FmS7K3DED2BmCGTQAsCwR7AHsEBTph3tGJ5n3JvD++6FdpyfExa6Pgeax9ZOhA/SPDhoxrn3KNiMW+AvUW+zD1DYo9vWij+iQ9bGbylqCnv9uf/NrJ4f/9ot/Pf5/arvW7YepnV5ZXcjx692onB+8nFsAfegucjdpx9XelWdfXrc7MRoXlSaWSpW2wRWCWhk2uztJ4jogfq4UZMlff7n0n/8nIsKHqLfb1qbfY16f+KWKvzkY1ufoAC8pF7YWAugRdWwAvKz8hC+BV71z9BGyw/XC23gAYdQEMAERrAD3oLCqpr22JoIdN0P0AwHAEYANgi94neqLyAuCGimfYEnQEt1Q81wFbTE/k96e3mAJQtph6SwoJiPz+8gbXr/y+5WOrdo9rbU6hAvUW+zD1Fnup3mLfNvVBUxo7rj5kSuP6utUts1FsqfgCTAWLRwNdFn6sSvcZYpL3d2dZcPUNrZXbPkNTb+pNvam3U69A/fVL0NUF8LQEXaq/vADeO/WKWgSu7LozU3jMqVf8NAiwEo5dmCPgp0GwqTg8DQInwxCwyTB+GgTYHECpeZ8GncQhT72iIzpumIjklw4O3BCnXgWcxJE/4alXDdrz0+qRocW+Xeot9qa+7Su7gk6Y3HH1l0+Y9BbY/NEJk29gxQZsD2CJoABQIpiVADIAGYIZNgHAvI+WAPaa9zf8WC3MMbl6d2CHfwb7pXNETpzBrpwjkpITrj6hvpRzRALPYG/o2OopxrWm3tSb+qaq/webFEOypN8hPwAAAABJRU5ErkJggg=="
-                throwable="power: 1.6; upwardAssist: 0.45; spinFactor: 5.0;" dynamic-body="shape: sphere; mass: 0.6;"></a-sphere>
+                throwable="power: 1.8; upwardAssist: 0.75; spinFactor: 6.5;" dynamic-body="shape: sphere; mass: 0.6;"></a-sphere>
 
       <a-box position="0.22 0.85 -0.42" width="0.09" height="0.09" depth="0.09" color="#e63946"
-             throwable="power: 1.3; upwardAssist: 0.25; spinFactor: 3.0;" dynamic-body="shape: box; mass: 1.2;"></a-box>
+             throwable="power: 1.4; upwardAssist: 0.5; spinFactor: 3.5;" dynamic-body="shape: box; mass: 1.2;"></a-box>
 
-      <!-- Hollow Target Bin -->
-      <a-entity id="trashCan" position="0 0 -1.8">
+      <!-- Hollow Target Bin (twice as far from the desk: -0.45 - 2.70 = -3.15) -->
+      <a-entity id="trashCan" position="0 0 -3.15">
         <a-box position="0 0.02 0" width="0.45" height="0.04" depth="0.45" color="#2b2d42" static-body></a-box>
         <a-box position="-0.215 0.22 0" width="0.02" height="0.4" depth="0.45" color="#ef233c" static-body></a-box>
         <a-box position="0.215 0.22 0" width="0.02" height="0.4" depth="0.45" color="#ef233c" static-body></a-box>
